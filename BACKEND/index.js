@@ -8,12 +8,19 @@ import cors from 'cors';
 import memberRoute from './routes/memberRoute.js';
 import cookieParser from 'cookie-parser';
 import cartRoute from './routes/cartRoute.js';
+import swaggerUi from 'swagger-ui-express';
+import yaml from 'yaml';
+import fs from 'fs';
 
 
 dotenv.config();
 
 const app = express();
 const port = process.env.PORT
+
+const swaggerfile = fs.readFileSync('services/swagger.yaml', 'utf8');
+const swaggerDoc = yaml.parse(swaggerfile);
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(swaggerDoc));
 
 app.use(cors({
     origin:['http://localhost:5173','http://127.0.0.1:5173', 
